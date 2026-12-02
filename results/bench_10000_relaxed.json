@@ -1,0 +1,356 @@
+{
+  "runs": 10000,
+  "seed": 0,
+  "systems": [
+    "mongo",
+    "jsonb",
+    "eav",
+    "wide"
+  ],
+  "durability": "relaxed",
+  "load_s": {
+    "mongo": 3.27,
+    "jsonb": 0.92,
+    "eav": 8.61,
+    "wide": 4.82
+  },
+  "size_mb": {
+    "jsonb": 13.28,
+    "eav": 125.02,
+    "wide": 47.73,
+    "mongo": 13.94
+  },
+  "queries": {
+    "eps_filter": {
+      "mongo": {
+        "median_ms": 4.779,
+        "p95_ms": 6.559,
+        "repeat": 30,
+        "correct": true
+      },
+      "jsonb": {
+        "median_ms": 1.687,
+        "p95_ms": 1.885,
+        "repeat": 30,
+        "correct": true
+      },
+      "eav": {
+        "median_ms": 2.365,
+        "p95_ms": 2.62,
+        "repeat": 30,
+        "correct": true
+      },
+      "wide": {
+        "median_ms": 1.834,
+        "p95_ms": 2.539,
+        "repeat": 30,
+        "correct": true
+      }
+    },
+    "multi_filter": {
+      "mongo": {
+        "median_ms": 4.303,
+        "p95_ms": 5.293,
+        "repeat": 30,
+        "correct": true
+      },
+      "jsonb": {
+        "median_ms": 2.502,
+        "p95_ms": 3.317,
+        "repeat": 30,
+        "correct": true
+      },
+      "eav": {
+        "median_ms": 11.968,
+        "p95_ms": 12.987,
+        "repeat": 30,
+        "correct": true
+      },
+      "wide": {
+        "median_ms": 0.691,
+        "p95_ms": 0.756,
+        "repeat": 30,
+        "correct": true
+      }
+    },
+    "eps_buckets": {
+      "mongo": {
+        "median_ms": 5.085,
+        "p95_ms": 6.65,
+        "repeat": 20,
+        "correct": true
+      },
+      "jsonb": {
+        "median_ms": 3.442,
+        "p95_ms": 3.755,
+        "repeat": 20,
+        "correct": true
+      },
+      "eav": {
+        "median_ms": 12.216,
+        "p95_ms": 13.963,
+        "repeat": 20,
+        "correct": true
+      },
+      "wide": {
+        "median_ms": 0.723,
+        "p95_ms": 0.892,
+        "repeat": 20,
+        "correct": true
+      }
+    },
+    "absent_metrics": {
+      "mongo": {
+        "median_ms": 3.52,
+        "p95_ms": 5.265,
+        "repeat": 20,
+        "correct": true
+      },
+      "jsonb": {
+        "median_ms": 1.456,
+        "p95_ms": 1.584,
+        "repeat": 20,
+        "correct": true
+      },
+      "eav": {
+        "median_ms": 49.614,
+        "p95_ms": 51.651,
+        "repeat": 20,
+        "correct": true
+      },
+      "wide": {
+        "median_ms": 44.334,
+        "p95_ms": 45.673,
+        "repeat": 20,
+        "correct": true
+      }
+    },
+    "null_epsilon": {
+      "mongo": {
+        "median_ms": 2.699,
+        "p95_ms": 3.295,
+        "repeat": 20,
+        "correct": true
+      },
+      "jsonb": {
+        "median_ms": 1.726,
+        "p95_ms": 1.884,
+        "repeat": 20,
+        "correct": true
+      },
+      "eav": {
+        "median_ms": 0.297,
+        "p95_ms": 0.436,
+        "repeat": 20,
+        "correct": true
+      },
+      "wide": {
+        "median_ms": 0.554,
+        "p95_ms": 0.662,
+        "repeat": 20,
+        "correct": true
+      }
+    },
+    "point_read": {
+      "mongo": {
+        "median_ms": 0.578,
+        "p95_ms": 0.707,
+        "repeat": 200,
+        "correct": true
+      },
+      "jsonb": {
+        "median_ms": 0.51,
+        "p95_ms": 0.749,
+        "repeat": 200,
+        "correct": true
+      },
+      "eav": {
+        "median_ms": 0.774,
+        "p95_ms": 1.177,
+        "repeat": 200,
+        "correct": true
+      },
+      "wide": {
+        "median_ms": 0.917,
+        "p95_ms": 1.331,
+        "repeat": 200,
+        "correct": true
+      }
+    },
+    "trajectory": {
+      "mongo": {
+        "median_ms": 0.942,
+        "p95_ms": 1.256,
+        "repeat": 100,
+        "correct": true
+      },
+      "jsonb": {
+        "median_ms": 0.434,
+        "p95_ms": 0.675,
+        "repeat": 100,
+        "correct": true
+      },
+      "eav": {
+        "median_ms": 0.424,
+        "p95_ms": 0.671,
+        "repeat": 100,
+        "correct": true
+      },
+      "wide": {
+        "median_ms": 0.332,
+        "p95_ms": 0.477,
+        "repeat": 100,
+        "correct": true
+      }
+    }
+  },
+  "plans": {
+    "mongo": {
+      "eps_filter": [
+        "SUBPLAN",
+        "FETCH",
+        "OR",
+        "IXSCAN",
+        "IXSCAN"
+      ],
+      "multi_filter": [
+        "FETCH",
+        "OR",
+        "IXSCAN",
+        "IXSCAN"
+      ]
+    },
+    "jsonb": {
+      "eps_filter": [
+        "Bitmap Heap Scan",
+        "BitmapOr",
+        "Bitmap Index Scan (jsonb_eps_flat)",
+        "Bitmap Index Scan (jsonb_eps_nested)"
+      ],
+      "multi_filter": [
+        "Bitmap Heap Scan",
+        "BitmapAnd",
+        "Bitmap Index Scan (jsonb_config_gin)",
+        "BitmapOr",
+        "Bitmap Index Scan (jsonb_eps_flat)",
+        "Bitmap Index Scan (jsonb_eps_nested)",
+        "Bitmap Index Scan (jsonb_method)"
+      ]
+    },
+    "eav": {
+      "eps_filter": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan (eav_attrs_num)"
+      ],
+      "multi_filter": [
+        "Nested Loop",
+        "Nested Loop",
+        "Nested Loop",
+        "Index Scan (eav_attrs_num)",
+        "Index Scan (eav_runs_pkey)",
+        "Memoize",
+        "Index Scan (eav_attrs_pkey)",
+        "Index Scan (eav_attrs_pkey)"
+      ]
+    },
+    "wide": {
+      "eps_filter": [
+        "Bitmap Heap Scan",
+        "BitmapOr",
+        "Bitmap Index Scan (wide_eps_flat)",
+        "Bitmap Index Scan (wide_eps_nested)"
+      ],
+      "multi_filter": [
+        "Bitmap Heap Scan",
+        "BitmapOr",
+        "Bitmap Index Scan (wide_eps_flat)",
+        "Bitmap Index Scan (wide_eps_nested)"
+      ]
+    }
+  },
+  "fidelity": {
+    "mongo": {
+      "sampled": 200,
+      "runs_with_missing_fields": 0,
+      "runs_with_retyped_fields": 0,
+      "runs_with_int_as_float": 0,
+      "example_missing": [],
+      "example_retyped": [],
+      "example_int_as_float": []
+    },
+    "jsonb": {
+      "sampled": 200,
+      "runs_with_missing_fields": 0,
+      "runs_with_retyped_fields": 0,
+      "runs_with_int_as_float": 0,
+      "example_missing": [],
+      "example_retyped": [],
+      "example_int_as_float": []
+    },
+    "eav": {
+      "sampled": 200,
+      "runs_with_missing_fields": 0,
+      "runs_with_retyped_fields": 44,
+      "runs_with_int_as_float": 200,
+      "example_missing": [],
+      "example_retyped": [
+        "feature_set",
+        "rerank.enabled"
+      ],
+      "example_int_as_float": [
+        "augment.magnitude",
+        "batch_size",
+        "clients",
+        "epochs",
+        "gallery_size",
+        "image_size"
+      ]
+    },
+    "wide": {
+      "sampled": 200,
+      "runs_with_missing_fields": 13,
+      "runs_with_retyped_fields": 26,
+      "runs_with_int_as_float": 0,
+      "example_missing": [
+        "dp.epsilon",
+        "epsilon"
+      ],
+      "example_retyped": [
+        "feature_set"
+      ],
+      "example_int_as_float": []
+    }
+  },
+  "writes": {
+    "mongo": {
+      "append_median_ms": 0.712,
+      "append_first20_median_ms": 0.688,
+      "append_last20_median_ms": 0.843,
+      "new_method_insert_ms": 0.998,
+      "new_method_needs_schema_change": false
+    },
+    "jsonb": {
+      "append_median_ms": 0.711,
+      "append_first20_median_ms": 0.409,
+      "append_last20_median_ms": 1.386,
+      "new_method_insert_ms": 0.607,
+      "new_method_needs_schema_change": false
+    },
+    "eav": {
+      "append_median_ms": 0.293,
+      "append_first20_median_ms": 0.341,
+      "append_last20_median_ms": 0.27,
+      "new_method_insert_ms": 2.541,
+      "new_method_needs_schema_change": false
+    },
+    "wide": {
+      "append_median_ms": 0.17,
+      "append_first20_median_ms": 0.264,
+      "append_last20_median_ms": 0.097,
+      "new_method_insert_ms": 1.797,
+      "new_method_needs_schema_change": true
+    }
+  },
+  "wide_null_share": 0.774,
+  "wide_columns": 52
+}
