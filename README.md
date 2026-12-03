@@ -114,6 +114,14 @@ The monitor prints the insert, each `$push` by array slot (`metrics.1`, `metrics
 
 Run `python -m registry.cli --help` for all 23 commands.
 
+## Web page
+
+```bash
+streamlit run app.py
+```
+
+The page opens at `http://localhost:8501`. Buttons 1 to 5 are the demo steps and call the same query layer as the command-line tool. Button 6, Custom query, runs any filter typed as JSON, read-only, and shows the matching runs with the query plan. The page reads the connection string from `REGISTRY_MONGO_URI`, as an environment variable or a Streamlit secret.
+
 ## Tests
 
 ```bash
@@ -181,6 +189,7 @@ Limits: one machine, one client thread, synthetic data that fits in memory, and 
 | `registry/queries.py` | All queries and writes: `build_*` returns the filter or pipeline, `run_*` executes it |
 | `registry/load.py` | Loads data and builds indexes |
 | `registry/cli.py` | Command-line tool |
+| `app.py` | Web page: the five demo steps and a custom query box |
 | `compare/pg.py` | The three PostgreSQL designs |
 | `compare/bench.py` | The benchmark |
 | `compare/charts.py` | Figures from the benchmark output |
